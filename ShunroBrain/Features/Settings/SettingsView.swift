@@ -7,8 +7,6 @@ struct SettingsView: View {
 
     @AppStorage("shunro_haptics_enabled") private var hapticsEnabled: Bool = true
     @AppStorage("shunro_sound_enabled") private var soundEnabled: Bool = true
-    @AppStorage("shunro_music_enabled") private var musicEnabled: Bool = true
-    @AppStorage("shunro_selected_track") private var selectedTrackID: String = "auto"
     @AppStorage("shunro_reminder_enabled") private var reminderEnabled: Bool = false
     @AppStorage("shunro_reminder_hour") private var reminderHour: Int = 9
     @AppStorage("shunro_reminder_minute") private var reminderMinute: Int = 0
@@ -118,38 +116,6 @@ struct SettingsView: View {
                 .onChange(of: soundEnabled) { _, newValue in
                     if newValue {
                         ZenSoundEngine.shared.playWoodTap()
-                    }
-                }
-
-                Divider().overlay(ShunroColor.hairline)
-
-                Toggle(isOn: $musicEnabled) {
-                    Text(L10n.t(.musicToggle, lang))
-                        .font(.system(size: 15, weight: .medium, design: .rounded))
-                        .foregroundStyle(ShunroColor.sumi)
-                }
-                .tint(ShunroColor.vermilion)
-                .onChange(of: musicEnabled) { _, _ in
-                    ZenSoundEngine.shared.syncAmbientPlayback()
-                }
-
-                if musicEnabled, !ZenSoundEngine.shared.availableBundledTracks.isEmpty {
-                    HStack {
-                        Text(L10n.t(.soundtrackLabel, lang))
-                            .font(.system(size: 14, weight: .medium, design: .rounded))
-                            .foregroundStyle(ShunroColor.muted)
-                        Spacer()
-                        Picker(L10n.t(.soundtrackLabel, lang), selection: $selectedTrackID) {
-                            Text(L10n.t(.soundtrackAuto, lang)).tag("auto")
-                            ForEach(ZenSoundEngine.shared.availableBundledTracks) { track in
-                                Text(track.title(lang)).tag(track.id)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .tint(ShunroColor.vermilion)
-                        .onChange(of: selectedTrackID) { _, newValue in
-                            ZenSoundEngine.shared.selectedTrackID = newValue
-                        }
                     }
                 }
 
