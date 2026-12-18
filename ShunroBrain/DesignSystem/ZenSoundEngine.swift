@@ -4,23 +4,26 @@ import Foundation
 struct ZenMusicTrack: Identifiable, Hashable {
     let id: String
     let fileBaseName: String
-    let titles: (en: String, ja: String, zhHant: String, zhHans: String)
+    let titleEN: String
+    let titleJA: String
+    let titleZHHant: String
+    let titleZHHans: String
 
     func title(_ lang: AppLanguage) -> String {
         switch lang {
-        case .en: return titles.en
-        case .ja: return titles.ja
-        case .zhHant: return titles.zhHant
-        case .zhHans: return titles.zhHans
+        case .en: return titleEN
+        case .ja: return titleJA
+        case .zhHant: return titleZHHant
+        case .zhHans: return titleZHHans
         }
     }
 
     static let catalog: [ZenMusicTrack] = [
-        ZenMusicTrack(id: "washi_dawn", fileBaseName: "track_1_washi_dawn", titles: ("Washi Dawn", "和紙の夜明け", "和紙晨光", "和纸晨光")),
-        ZenMusicTrack(id: "kyoto_rain", fileBaseName: "track_2_kyoto_rain", titles: ("Kyoto Rain", "京都の雨音", "京都細雨", "京都细雨")),
-        ZenMusicTrack(id: "bamboo_focus", fileBaseName: "track_3_bamboo_focus", titles: ("Bamboo Focus", "竹林の集中", "竹林專注", "竹林专注")),
-        ZenMusicTrack(id: "paper_lantern", fileBaseName: "track_4_paper_lantern", titles: ("Paper Lantern", "提灯の灯り", "紙燈微光", "纸灯微光")),
-        ZenMusicTrack(id: "midnight_dojo", fileBaseName: "track_5_midnight_dojo", titles: ("Midnight Dojo", "深夜の道場", "深夜道場", "深夜道场"))
+        ZenMusicTrack(id: "washi_dawn", fileBaseName: "track_1_washi_dawn", titleEN: "Washi Dawn", titleJA: "和紙の夜明け", titleZHHant: "和紙晨光", titleZHHans: "和纸晨光"),
+        ZenMusicTrack(id: "kyoto_rain", fileBaseName: "track_2_kyoto_rain", titleEN: "Kyoto Rain", titleJA: "京都の雨音", titleZHHant: "京都細雨", titleZHHans: "京都细雨"),
+        ZenMusicTrack(id: "bamboo_focus", fileBaseName: "track_3_bamboo_focus", titleEN: "Bamboo Focus", titleJA: "竹林の集中", titleZHHant: "竹林專注", titleZHHans: "竹林专注"),
+        ZenMusicTrack(id: "paper_lantern", fileBaseName: "track_4_paper_lantern", titleEN: "Paper Lantern", titleJA: "提灯の灯り", titleZHHant: "紙燈微光", titleZHHans: "纸灯微光"),
+        ZenMusicTrack(id: "midnight_dojo", fileBaseName: "track_5_midnight_dojo", titleEN: "Midnight Dojo", titleJA: "深夜の道場", titleZHHant: "深夜道場", titleZHHans: "深夜道场")
     ]
 
     var bundledURL: URL? {
