@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "SHUNRO" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "SHUNRO" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "SHUNRO" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "SHUNRO" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "SHUNRO" } }
+      }
+    },
+    "Daily Brain Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily Brain Workout" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "毎日の脳トレ" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "每日脑力训练" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "每日腦力鍛鍊" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
